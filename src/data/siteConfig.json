@@ -6,25 +6,25 @@
   "niche": "Negócios e Empreendedorismo",
   "keywords": "Ola Me chamo Rogerio Rodrigues sou o criador do website 3255coworking com",
   "email": "contato@3255coworking.com.br",
-  "palette": "gold",
+  "palette": "forest",
   "colors": {
-    "primary": "#ca8a04",
-    "accent": "#92400e",
-    "dark": "#451a03"
+    "primary": "#17382a",
+    "accent": "#d2b1f0",
+    "dark": "#0e261c"
   },
   "headerContrast": "light",
-  "font": "playfair",
-  "fontFamily": "'Playfair Display', serif",
-  "fontUrl": "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap",
+  "font": "heebo-fraunces",
+  "fontFamily": "'Heebo', system-ui, sans-serif",
+  "fontUrl": "https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&display=swap",
   "components": {
-    "header": "Header-E",
-    "hero": "Hero-G",
-    "features": "Features-D",
-    "about": "About-E",
-    "posts": "Posts-D",
-    "footer": "Footer-I",
-    "sobre": "Sobre-B",
-    "contato": "Contato-C"
+    "header": "Header-Mindspace",
+    "hero": "Hero-Mindspace",
+    "features": "Features-Mindspace",
+    "about": "About-Mindspace",
+    "posts": "Posts-Mindspace",
+    "footer": "Footer-Mindspace",
+    "sobre": "Sobre-Mindspace",
+    "contato": "Contato-Mindspace"
   },
   "menu": [
     {
@@ -49,5 +49,7 @@
     "facebook": "",
     "twitter": "",
     "youtube": ""
-  }
+  },
+  "ogImage": "/images/og.jpg",
+  "themeColor": "#17382a"
 }

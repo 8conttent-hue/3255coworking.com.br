@@ -28,9 +28,12 @@ const fullTitle = title.toLowerCase().includes(siteName.toLowerCase())
   ? title
   : `${title} | ${siteName}`;
 
+const defaultOg = (siteConfig as any).ogImage || '/images/og.jpg';
+const isDefaultImage = !image;
 const absoluteImage = image
   ? new URL(image, Astro.site || siteUrl).toString()
-  : new URL('/images/hero.jpg', Astro.site || siteUrl).toString();
+  : new URL(defaultOg, Astro.site || siteUrl).toString();
+const imageAlt = isDefaultImage ? `${siteName} — coworking, networking e inovação` : title;
 
 const schema = type === 'article'
   ? {
@@ -42,7 +45,7 @@ const schema = type === 'article'
       url: canonicalUrl,
       datePublished: publishedTime,
       author: { '@type': 'Person', name: author },
-      publisher: { '@type': 'Organization', name: siteName, url: siteUrl },
+      publisher: { '@type': 'Organization', name: siteName, url: siteUrl, logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', Astro.site || siteUrl).toString() } },
     }
   : {
       '@context': 'https://schema.org',
@@ -63,6 +66,11 @@ const schema = type === 'article'
 <meta property="og:type" content={type === 'article' ? 'article' : 'website'} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={absoluteImage} />
+<meta property="og:image:secure_url" content={absoluteImage} />
+{isDefaultImage && <meta property="og:image:type" content="image/jpeg" />}
+{isDefaultImage && <meta property="og:image:width" content="1200" />}
+{isDefaultImage && <meta property="og:image:height" content="630" />}
+<meta property="og:image:alt" content={imageAlt} />
 <meta property="og:site_name" content={siteName} />
 <meta property="og:locale" content="pt_BR" />
 
@@ -70,5 +78,6 @@ const schema = type === 'article'
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={absoluteImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />

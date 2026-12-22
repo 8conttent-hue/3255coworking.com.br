@@ -1,112 +1,43 @@
 ---
-// Header-E: Modern Split - Logo centro, links divididos
 import siteConfig from '../data/siteConfig.json';
-
-const { name, menu = [] } = siteConfig;
-
-// Divide o menu em duas partes para o desktop
-const half = Math.ceil(menu.length / 2);
-const leftMenu = menu.slice(0, half);
-const rightMenu = menu.slice(half);
+const { name, menu = [] } = siteConfig as any;
+const home = Astro.url.pathname === '/';
+const path = Astro.url.pathname;
 ---
-<header class="bg-white border-b border-gray-100 sticky top-0 z-[100]">
-  <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
-    
-    <!-- Desktop Left Menu -->
-    <nav class="hidden md:flex items-center gap-8 w-1/3">
-      {leftMenu.map((item: any) => (
-        item.children?.length ? (
-          <div class="relative group flex items-center h-full">
-            <button type="button" class="flex items-center gap-1 text-sm font-semibold text-gray-500 group-hover:text-primary transition-colors uppercase tracking-wider cursor-pointer">
-              {item.label}
-              <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-            </button>
-            <div class="absolute top-full left-0 z-[110] pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
-              <div class="w-44 bg-white border border-gray-100 shadow-xl rounded-xl py-2">
-                <a href={item.href} class="block px-4 py-2 text-[10px] font-bold text-gray-400 uppercase tracking-tight border-b border-gray-50 mb-1">Ver tudo</a>
-                {item.children.map((child: any) => (
-                  <a href={child.href} class="block px-4 py-2 text-xs font-bold text-gray-500 hover:text-primary hover:bg-gray-50 transition-colors uppercase">
-                    {child.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <a href={item.href} class="text-sm font-semibold text-gray-500 hover:text-primary transition-colors uppercase tracking-wider">
-            {item.label}
-          </a>
-        )
+<header class:list={['z-[100] w-full text-cream', home ? 'absolute top-0 left-0' : 'sticky top-0 bg-forest']}>
+  <div class="h-[81px] flex items-center justify-between w-full max-w-[1374px] mx-auto hdr-in">
+    <a href="/" class="serif text-[28px] lg:text-[31px] leading-none tracking-[-0.04em] shrink-0 w-[166px]" aria-label={`${name} — página inicial`}>3255coworking</a>
+
+    <nav class="hidden lg:flex items-center gap-[46px] text-[14px] font-normal ml-[189px] mr-auto" aria-label="Principal">
+      {menu.map((item: any) => (
+        <a href={item.href} aria-current={path === item.href ? 'page' : undefined} class:list={['inline-flex items-center h-[81px] hover:opacity-70 transition-opacity', path === item.href && 'underline underline-offset-[6px] decoration-1']}>{item.label}</a>
       ))}
     </nav>
 
-    <!-- Logo Centro -->
-    <div class="flex-1 flex justify-center">
-      <a href="/" class="flex flex-col items-center group">
-        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white text-xl font-black group-hover:rotate-12 transition-transform shadow-md">
-          {name.charAt(0).toUpperCase()}
-        </div>
-        <span class="font-black text-lg tracking-tighter mt-1 text-dark uppercase">{name}</span>
-      </a>
+    <div class="hidden lg:flex items-center gap-[8px]">
+      <a href="/blog" class="btn border-cream text-cream !border-cream">Ler o blog</a>
+      <a href="/contato" class="btn btn-lilac !text-forest">Fale conosco</a>
     </div>
 
-    <!-- Desktop Right Menu -->
-    <nav class="hidden md:flex items-center justify-end gap-8 w-1/3">
-      {rightMenu.map((item: any) => (
-        item.children?.length ? (
-          <div class="relative group flex items-center h-full">
-            <button type="button" class="flex items-center gap-1 text-sm font-semibold text-gray-500 group-hover:text-primary transition-colors uppercase tracking-wider cursor-pointer">
-              {item.label}
-              <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-            </button>
-            <div class="absolute top-full right-0 z-[110] pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
-              <div class="w-44 bg-white border border-gray-100 shadow-xl rounded-xl py-2">
-                <a href={item.href} class="block px-4 py-2 text-[10px] font-bold text-gray-400 uppercase tracking-tight border-b border-gray-50 mb-1">Ver tudo</a>
-                {item.children.map((child: any) => (
-                  <a href={child.href} class="block px-4 py-2 text-xs font-bold text-gray-500 hover:text-primary hover:bg-gray-50 transition-colors uppercase">
-                    {child.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <a href={item.href} class="text-sm font-semibold text-gray-500 hover:text-primary transition-colors uppercase tracking-wider">
-            {item.label}
-          </a>
-        )
-      ))}
-      <a href="/blog" class="ml-4 p-2 text-primary hover:bg-primary/10 rounded-full transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-      </a>
-    </nav>
-
-    <!-- Mobile menu button -->
-    <button id="menu-btn-e" class="md:hidden p-2 text-dark" aria-label="Menu">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+    <button id="menu-btn" type="button" class="lg:hidden p-2 -mr-2" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h18M3 16h18"/></svg>
     </button>
   </div>
 
-  <!-- Mobile Menu -->
-  <div id="mobile-menu-e" class="hidden md:hidden bg-white border-t border-gray-100 p-4 space-y-4">
-    {menu.map((item: any) => (
-      <div>
-        <a href={item.href} class="block text-base font-medium text-gray-700">{item.label}</a>
-        {item.children?.length ? (
-          <div class="pl-4 mt-2 space-y-2 border-l-2 border-gray-100">
-            {item.children.map((child: any) => (
-              <a href={child.href} class="block text-sm text-gray-600 hover:text-primary">{child.label}</a>
-            ))}
-          </div>
-        ) : null}
-      </div>
-    ))}
-    <a href="/blog" class="block py-3 px-4 bg-primary text-white text-center rounded-xl font-bold">Ver Blog</a>
+  <div id="menu-mobile" class="hidden lg:hidden fixed inset-0 bg-forest text-cream z-[110] px-6 pt-5 pb-10 flex-col">
+    <div class="flex items-center justify-between h-[60px]">
+      <span class="serif text-[28px] tracking-[-0.04em]">3255coworking</span>
+      <button id="menu-close" type="button" class="p-2 -mr-2" aria-label="Fechar menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <nav class="mt-8 flex flex-col" aria-label="Menu mobile">
+      {menu.map((item: any) => <a href={item.href} class="serif text-[35px] tracking-[-0.03em] py-3 border-b border-cream/25">{item.label}</a>)}
+    </nav>
+    <a href="/contato" class="btn btn-lilac mt-auto self-start !text-forest">Fale conosco</a>
   </div>
 </header>
-
 <script>
-  document.getElementById('menu-btn-e')?.addEventListener('click', () => {
-    document.getElementById('mobile-menu-e')?.classList.toggle('hidden');
-  });
+  const btn = document.getElementById('menu-btn'), menu = document.getElementById('menu-mobile'), close = document.getElementById('menu-close');
+  const set = (o: boolean) => { menu?.classList.toggle('hidden', !o); menu?.classList.toggle('flex', o); btn?.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  btn?.addEventListener('click', () => set(true)); close?.addEventListener('click', () => set(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 </script>

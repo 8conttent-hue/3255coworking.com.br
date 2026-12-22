@@ -1,0 +1,11 @@
+---
+import { inkClass } from '../lib/blk';
+import { heads, paras } from '../lib/blk';
+const { s } = Astro.props;
+const q = heads(s)[0], who = paras(s)[0];
+const bg = s.bgc && s.bgc !== 'rgba(0, 0, 0, 0)' ? s.bgc : '#fff';
+---
+<section style={`background:${bg}`} class={`${inkClass(s)} py-12 lg:py-[50px]`}><div class="wrap lg:max-w-[800px] text-center">
+  {q && <h3 class="serif t-h3 text-forest" style="font-size:clamp(1.4rem,2.2vw,35px);line-height:1.15">{q.text}</h3>}
+  {who && <p class="t-p mt-10 text-forest">{who.text}</p>}
+</div></section>

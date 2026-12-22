@@ -1,0 +1,14 @@
+{
+  "name": "3255COWORKING",
+  "short_name": "3255COWORKING",
+  "description": "Seu espaço para inovação e networking",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f9f2df",
+  "theme_color": "#17382a",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

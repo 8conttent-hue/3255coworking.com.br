@@ -1,18 +1,42 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../sections/Header.astro';
-import ContatoSection from '../sections/Contato.astro';
 import Footer from '../sections/Footer.astro';
-import contatoData from '../data/contato.json';
+import siteConfig from '../data/siteConfig.json';
+const email = (siteConfig as any).email;
 ---
-<BaseLayout title={contatoData.meta.title} description={contatoData.meta.description}>
+<BaseLayout title="Contato" description="Fale com a equipe do 3255COWORKING: dúvidas, sugestões de pauta ou propostas de parceria. Respondemos em até 48 horas úteis.">
   <Header />
-  <ContatoSection
-    title={contatoData.title}
-    subtitle={contatoData.subtitle}
-    email={contatoData.email}
-    responseTime={contatoData.responseTime}
-    content={contatoData.content}
-  />
+  <main>
+  <section class="bg-cream py-14 lg:py-[80px]"><div class="wrap lg:max-w-[760px]">
+    <h1 class="t-h1 serif text-forest" style="font-size:clamp(2.4rem,5vw,75px)">Vamos conversar</h1>
+    <p class="t-p mt-6 max-w-[560px]">Tem uma dúvida, quer propor uma parceria ou compartilhar uma ideia com a gente? Preencha o formulário abaixo e entraremos em contato em até 48 horas úteis.</p>
+    <form id="form-contato" data-email={email} class="mt-10 space-y-[20px]">
+      <div class="grid sm:grid-cols-2 gap-[15px]"><input class="field" name="nome" required placeholder="Nome*" aria-label="Nome" /><input class="field" name="sobrenome" placeholder="Sobrenome" aria-label="Sobrenome" /></div>
+      <input class="field" type="email" name="email" required placeholder="E-mail*" aria-label="E-mail" />
+      <div class="grid grid-cols-[160px_1fr] gap-[15px]"><select class="field select" aria-label="DDI"><option>BR +55</option><option>PT +351</option><option>US +1</option></select><input class="field" type="tel" name="telefone" placeholder="Telefone" aria-label="Telefone" /></div>
+      <select class="field select" name="assunto" aria-label="Assunto"><option value="Contato pelo site">Como podemos ajudar?*</option><option>Dúvida sobre coworking</option><option>Sugestão de pauta para o blog</option><option>Proposta de parceria</option><option>Outro assunto</option></select>
+      <select class="field select" aria-label="Como nos conheceu"><option>Como conheceu o 3255COWORKING?*</option><option>Busca no Google</option><option>Redes sociais</option><option>Indicação</option><option>Outro</option></select>
+      <textarea class="field !h-[160px] py-4" name="mensagem" required placeholder="Sua mensagem*"></textarea>
+      <label class="flex items-start gap-3 text-[16px]"><input type="checkbox" class="mt-1 w-4 h-4 accent-[#17382a]" /><span>Quero receber novidades por e-mail. Ao clicar, aceito a <a href="/privacidade" class="underline">política de privacidade</a>.</span></label>
+      <button class="btn btn-lilac" type="submit">Enviar →</button>
+      <p id="c-status" class="text-sm text-forest/80" role="status"></p>
+    </form>
+    <p class="t-p mt-10">Prefere escrever direto? <a class="underline" href={`mailto:${email}`}>{email}</a></p>
+  </div></section>
+  </main>
   <Footer />
 </BaseLayout>
+<script>
+  const form = document.getElementById('form-contato') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const to = form.dataset.email || '';
+    const subject = String(d.get('assunto') || 'Contato pelo site');
+    const body = `Nome: ${d.get('nome')} ${d.get('sobrenome') || ''}\nE-mail: ${d.get('email')}\nTelefone: ${d.get('telefone') || ''}\n\n${d.get('mensagem')}`;
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const s = document.getElementById('c-status');
+    if (s) s.textContent = 'Abrindo o seu aplicativo de e-mail para enviar a mensagem…';
+  });
+</script>

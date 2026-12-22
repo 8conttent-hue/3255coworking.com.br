@@ -1,50 +1,33 @@
 ---
-// Hero-G: Floating Mockup - Design focado em produto/app
-interface Props {
-  title: string;
-  subtitle: string;
-  btnText: string;
-  btnLink: string;
-  bgImage: string;
-}
+interface Props { title: string; subtitle: string; btnText: string; btnLink: string; bgImage: string; kicker?: string; }
 const { title, subtitle, btnText, btnLink, bgImage } = Astro.props;
 ---
-<section class="relative pt-20 lg:pt-32 bg-gray-50 overflow-hidden">
-  <div class="max-w-6xl mx-auto px-4 text-center">
-    <div class="relative z-10 mb-16">
-      <h1 class="text-5xl md:text-7xl font-black text-dark mb-8 tracking-tighter">
-        {title}
-      </h1>
-      <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-        {subtitle}
-      </p>
-      <a
-        href={btnLink}
-        class="inline-flex items-center px-10 py-5 bg-dark text-white font-black rounded-full hover:bg-primary transition-all shadow-2xl hover:translate-y-[-4px]"
-      >
-        {btnText}
-        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-      </a>
-    </div>
+<section class="relative h-[640px] sm:h-[720px] lg:h-[812px] overflow-hidden bg-forest text-cream">
+  <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline poster={bgImage} aria-label="Ambiente amplo e iluminado de coworking"><source src="/hero.mp4" type="video/mp4" /></video>
+  <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(14,38,28,.62) 0%,rgba(14,38,28,.5) 45%,rgba(14,38,28,.68) 100%)"></div>
+  <div class="relative z-10 h-full flex flex-col items-center justify-end text-center px-5 pb-12 lg:pb-[68px]">
+    <p class="text-[18px] lg:text-[25px] leading-[1.2] font-light mb-8 lg:mb-[36px]">{subtitle}</p>
+    <h1 class="serif text-[2.6rem] sm:text-[3.6rem] lg:text-[75px] leading-none lg:leading-[75px] tracking-[-0.03em] max-w-[974px]">{title}</h1>
 
-    <!-- Floating Mockup -->
-    <div class="relative max-w-5xl mx-auto">
-      <div class="relative rounded-t-[2rem] lg:rounded-t-[3.5rem] overflow-hidden border-t-8 border-x-8 border-dark bg-white shadow-[0_-20px_50px_rgba(0,0,0,0.1)] translate-y-8 lg:translate-y-20 transition-transform duration-1000 hover:translate-y-4">
-        <img
-          src={bgImage}
-          class="w-full h-auto aspect-video object-cover"
-          alt="Dashboard Preview"
-        />
-        <!-- Glossy Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/10"></div>
-      </div>
-      
-      <!-- Decorative background circles -->
-      <div class="absolute -top-1/2 -left-20 w-80 h-80 bg-primary/10 rounded-full blur-[80px]"></div>
-      <div class="absolute -top-1/4 -right-20 w-80 h-80 bg-accent/10 rounded-full blur-[80px]"></div>
-    </div>
+    <div class="mt-8 lg:mt-[40px] w-full max-w-[790px] lg:h-[80px]" id="hero-bar-slot"><div id="hero-bar" class="w-full max-w-[790px] rounded-[40px] p-4 lg:p-[20px] flex flex-col sm:flex-row gap-3 sm:items-center" style="background:rgba(253,252,247,.38);backdrop-filter:blur(6px)">
+      <label class="sr-only" for="h-local">Tipo de espaço</label>
+      <select id="h-local" class="ms-hero-select sm:flex-[322]"><option>Escolha o tipo de espaço</option><option>Escritório privado</option><option>Coworking</option><option>Sala de reunião</option><option>Espaço para eventos</option></select>
+      <label class="sr-only" for="h-tipo">Interesse</label>
+      <select id="h-tipo" class="ms-hero-select sm:flex-[287]"><option>Networking</option><option>Inovação</option><option>Produtividade</option></select>
+      <a href={btnLink} class="btn btn-lilac !text-forest sm:flex-none sm:min-w-[150px]">{btnText}
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 5h8M5.5 1.5 9 5 5.5 8.5"/></svg>
+      </a>
+    </div></div>
   </div>
-  
-  <!-- Section Divider -->
-  <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white to-transparent"></div>
 </section>
+
+<script>
+  const bar = document.getElementById('hero-bar'), slot = document.getElementById('hero-bar-slot');
+  function floatBar() {
+    if (!bar || !slot) return;
+    const ft = document.querySelector('footer');
+    const past = slot.getBoundingClientRect().bottom < 0 && !(ft && ft.getBoundingClientRect().top < innerHeight - 40);
+    bar.style.cssText = past ? 'position:fixed;left:50%;bottom:40px;transform:translateX(-50%);width:min(790px,92vw);z-index:90;background:rgba(14,38,28,.6);backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(0,0,0,.18)' : '';
+  }
+  addEventListener('scroll', floatBar, { passive: true }); floatBar();
+</script>

@@ -1,0 +1,9 @@
+---
+interface Props { text: string; }
+const { text } = Astro.props;
+---
+<section class="bg-cream py-12 lg:h-[320px] lg:py-[50px] flex items-center">
+  <div class="wrap lg:pr-[50px]">
+    <p class="serif text-[1.75rem] sm:text-[2.2rem] lg:text-[50px] leading-[1.1] tracking-[-0.03em] text-ink">{text}</p>
+  </div>
+</section>

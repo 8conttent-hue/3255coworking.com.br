@@ -1,0 +1,16 @@
+export const A = (u?: string) => u || '';
+export type N = { t: string; x: number; y: number; w: number; h: number; c: string; text?: string; src?: string; href?: string; alt?: string };
+export type Sec = { cls: string; id: string; bg: string; bgc: string; h: number; classes: string; nodes: N[]; bgi: string[]; rich?: string };
+export const kind = (s: Sec) => s.cls.replace('afb-', '');
+export const has = (s: Sec, frag: string) => s.classes.includes(frag);
+const keep = (n: N) => !(n.t === 'a' && !n.text && !n.src) && !(['svg', 'source', 'span', 'li', 'label'].includes(n.t) && !n.text);
+export const nodes = (s: Sec) => s.nodes.filter(keep);
+export const heads = (s: Sec) => s.nodes.filter(n => /^h[1-6]$/.test(n.t) && n.text);
+export const paras = (s: Sec) => s.nodes.filter(n => n.t === 'p' && n.text);
+export const imgs = (s: Sec) => s.nodes.filter(n => (n.t === 'img' && n.src && !/\.svg(\?|$)/.test(n.src)) || (n.t === 'img' && n.w > 100));
+export const btns = (s: Sec) => s.nodes.filter(n => (n.t === 'button' || n.t === 'a') && n.text && n.c.includes('afc-button'));
+export const isDark = (c: string) => { const m = c.match(/\d+/g); if (!m) return false; const [r, g, b] = m.map(Number); return (r * 299 + g * 587 + b * 114) / 1000 < 110; };
+export const secBg = (s: Sec) => (s.bgc && s.bgc !== 'rgba(0, 0, 0, 0)' ? s.bgc : '#fff');
+export const inkClass = (s: Sec) => (isDark(secBg(s)) ? 'text-cream' : 'text-forest');
+export const fsStyle = (n: any, min = 0.55) => (n && n.fs ? `font-size:clamp(${Math.round(n.fs * min)}px,${(n.fs / 14.4).toFixed(2)}vw,${n.fs}px);line-height:${n.lh && n.lh.endsWith('px') ? (parseFloat(n.lh) / n.fs).toFixed(3) : 1.1}` : '');
+export const lis = (s: Sec) => s.nodes.filter(n => n.t === 'li' && n.text && n.w > 80).map(n => n.text as string);

@@ -8,7 +8,8 @@
     "subtitle": "Seu espaço para inovação e networking",
     "btnText": "Descubra Mais",
     "bgImage": "/images/hero.jpg",
-    "btnLink": "/blog"
+    "btnLink": "/blog",
+    "kicker": "Escritórios flexíveis, coworking e salas de reunião"
   },
   "features": {
     "title": "Nossas Vantagens",
@@ -16,7 +17,7 @@
       {
         "icon": "🏢",
         "title": "Espaços Modernos",
-        "desc": "Ambientes projetados para inspire sua criatividade e produtividade."
+        "desc": "Ambientes projetados para inspirar a sua criatividade e a sua produtividade."
       },
       {
         "icon": "🤝",
@@ -28,6 +29,22 @@
         "title": "Inovação Contínua",
         "desc": "Sempre trazemos as melhores soluções e inovações para nossos clientes."
       }
+    ],
+    "image": "/images/about.jpg",
+    "linkText": "Saiba mais",
+    "cta": {
+      "text": "Conheça o espaço",
+      "link": "/sobre"
+    },
+    "images": [
+      "/images/about.jpg",
+      "/images/espaco.jpg",
+      "/images/equipe.jpg"
+    ],
+    "links": [
+      "/sobre",
+      "/blog",
+      "/contato"
     ]
   },
   "about": {
@@ -47,14 +64,48 @@
         "label": "Eventos Organizados"
       }
     ],
-    "image": "/images/about.jpg",
+    "image": "/images/equipe.jpg",
     "btnText": "Saiba Mais",
-    "btnLink": "/sobre"
+    "btnLink": "/sobre",
+    "images": [
+      "/images/espaco.jpg",
+      "/images/sobre.jpg"
+    ]
   },
   "posts": {
     "title": "Últimos Artigos",
-    "limit": 3,
+    "limit": 6,
     "btnText": "Ver Blog",
-    "btnLink": "/blog"
+    "btnLink": "/blog",
+    "subtitle": "Ideias, experiências e boas práticas sobre coworking, gestão de espaços e empreendedorismo."
+  },
+  "statement": "Nossos espaços criam conexão, pertencimento e a vontade de fazer parte de algo maior. Tudo num ambiente que cuida das pessoas e as deixa animadas para chegar, até numa segunda-feira.",
+  "rotator": {
+    "lead": "Somos o 3255COWORKING. Mas, na verdade, somos",
+    "image": "/images/espaco.jpg",
+    "images": [
+      "/images/about.jpg",
+      "/images/equipe.jpg",
+      "/images/sobre.jpg",
+      "/images/hero.jpg"
+    ],
+    "items": [
+      "networking",
+      "produtividade",
+      "inovação",
+      "comunidade",
+      "colaboração",
+      "crescimento",
+      "parcerias",
+      "ideias",
+      "conexões",
+      "negócios"
+    ]
+  },
+  "cta": {
+    "lead": "Fale com a gente para tirar o seu projeto do papel",
+    "text": "Preencha o formulário e um integrante da equipe entrará em contato para apresentar as melhores opções. Respondemos em até 48 horas úteis.",
+    "btn": "Enviar",
+    "link": "/contato"
   }
 }

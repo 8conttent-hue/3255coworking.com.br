@@ -6,11 +6,11 @@ import siteConfig from '../data/siteConfig.json';
 ---
 <BaseLayout title="Termos de Uso" description="Termos e condições de uso do site.">
   <Header />
-  <section class="py-16 bg-white min-h-screen">
-    <div class="max-w-3xl mx-auto px-4">
-      <h1 class="text-3xl font-black text-dark mb-8">Termos de Uso</h1>
-      <div class="prose prose-gray max-w-none">
-        <p class="text-gray-500">Última atualização: {new Date().toLocaleDateString('pt-BR')}</p>
+  <main class="bg-paper pt-12 lg:pt-[60px] pb-24 min-h-screen">
+    <div class="wrap lg:max-w-[926px] legal text-forest">
+      <h1 class="display-lg serif text-forest mb-8">Termos de Uso</h1>
+      <div class="prose-legal">
+        <p class="text-forest/70 mb-6">Última atualização: {new Date().toLocaleDateString('pt-BR')}</p>
 
         <h2>1. Aceitação dos Termos</h2>
         <p>Ao acessar e usar este site, você concorda em cumprir e estar vinculado a estes Termos de Uso. Se você não concordar com qualquer parte destes termos, não use nosso site.</p>
@@ -34,6 +34,6 @@ import siteConfig from '../data/siteConfig.json';
         <p>Para dúvidas sobre estes termos, entre em contato: <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
       </div>
     </div>
-  </section>
+  </main>
   <Footer />
 </BaseLayout>

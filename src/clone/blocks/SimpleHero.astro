@@ -1,0 +1,26 @@
+---
+import { A, nodes, heads, paras, imgs, btns, has, fsStyle, inkClass } from '../lib/blk';
+import Btn from './Btn.astro';
+const { s } = Astro.props;
+const hs = heads(s), ps = paras(s), im = imgs(s), bt = btns(s);
+const h1 = hs.find(n => n.t === 'h1'); const rest = hs.filter(n => n !== h1);
+const bg = s.bgc && s.bgc !== 'rgba(0, 0, 0, 0)' ? s.bgc : '#fff';
+const bgimg = s.bgi[0];
+const full = (n: any) => n.w >= 1380;
+const flow = nodes(s).filter(n => n !== h1);
+const kicker = h1 && h1.h < 60;
+---
+<section style={`background:${bg}`} class={`${bgimg ? 'text-cream' : inkClass(s)} relative overflow-hidden`}>
+  {bgimg && <img src={A(bgimg)} alt="" class="absolute inset-0 w-full h-full object-cover" />}
+  {bgimg && <div class="absolute inset-0 bg-ink/45"></div>}
+  <div class="relative wrap pt-12 pb-12" style={bgimg ? `min-height:${s.h}px;display:flex;flex-direction:column;justify-content:flex-end` : ''}>
+    {h1 && (kicker ? <h1 class="font-light mb-4" style={`font-family:var(--font-sans);letter-spacing:0;${fsStyle(h1)}`}>{h1.text}</h1> : <h1 class="serif" style={fsStyle(h1)}>{h1.text}</h1>)}
+    {flow.map(n => n.t === 'h2' ? <h2 class="serif mt-3 whitespace-pre-line max-w-[1020px]" style={fsStyle(n)}>{n.text}</h2>
+      : n.t === 'h3' ? <h3 class="serif mt-10 whitespace-pre-line" style={`${fsStyle(n)};max-width:${Math.max(n.w, 400)}px;margin-left:${Math.max(n.x - 135, 0)}px`}>{n.text}</h3>
+      : n.t === 'p' && n.text ? <p class="t-p mt-6" style={`max-width:${Math.max(n.w, 300)}px;${fsStyle(n)}`}>{n.text}</p>
+      : (n.t === 'a' || n.t === 'button') && n.text && n.c.includes('afc-button') ? <div class="mt-6"><Btn n={n} tone="sand" /></div>
+      : n.t === 'img' && n.w > 150 && !full(n) ? <img src={A(n.src)} alt={n.alt || ''} class="mt-10 max-w-full" style={`width:${n.w}px;aspect-ratio:${n.w}/${n.h};object-fit:cover;margin-left:${Math.max(n.x - 135, 0)}px`} />
+      : null)}
+  </div>
+  {im.filter(full).map(n => <img src={A(n.src)} alt={n.alt || ''} class="relative w-full block" style={`aspect-ratio:${n.w}/${n.h};object-fit:cover`} />)}
+</section>

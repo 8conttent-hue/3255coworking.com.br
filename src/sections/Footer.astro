@@ -1,48 +1,41 @@
 ---
-// Footer-I: Left-Aligned Minimal - Design assimétrico e limpo
 import siteConfig from '../data/siteConfig.json';
-const { name, menu = [] } = siteConfig as any;
+const { menu = [], email } = siteConfig as any;
 const year = new Date().getFullYear();
 ---
-<footer class="bg-white py-24 border-t border-gray-100">
-  <div class="max-w-6xl mx-auto px-4">
-    <div class="flex flex-col gap-12">
-      
-      <!-- Logo e Descrição -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
-        <div class="max-w-md">
-          <a href="/" class="text-4xl font-black text-dark tracking-tighter uppercase mb-6 block">
-            {name}<span class="text-primary text-6xl leading-none">.</span>
-          </a>
-          <p class="text-lg text-gray-400 font-medium leading-relaxed">
-            Unindo tecnologia, saúde e novas mídias para um cuidado mais eficiente.
-          </p>
-        </div>
-        
-        <!-- Socials -->
-        <div class="flex gap-4">
-           {['In', 'Tw', 'Yt'].map(s => (
-             <a href="#" class="w-12 h-12 rounded-full border border-gray-100 flex items-center justify-center text-xs font-black text-dark hover:bg-primary hover:text-white hover:border-primary transition-all">
-               {s}
-             </a>
-           ))}
-        </div>
-      </div>
-
-      <!-- Horizontal Menu -->
-      <nav class="flex flex-wrap items-center gap-x-12 gap-y-4 pt-12 border-t border-gray-100">
-        {menu.map((item: any) => (
-          <a href={item.href} class="text-xs font-black uppercase tracking-[0.3em] text-gray-400 hover:text-dark transition-all">
-            {item.label}
-          </a>
-        ))}
-        <a href="/contato" class="text-xs font-black uppercase tracking-[0.3em] text-primary">Contato</a>
+<footer class="bg-forest text-cream" >
+  <div class="w-full max-w-[1364px] mx-auto ftr-in pt-12 lg:pt-[60px] pb-6 flex flex-col" >
+    <div class="grid lg:grid-cols-[minmax(0,228px)_repeat(4,minmax(0,233px))_minmax(170px,1fr)] gap-y-10">
+      <div class="flex gap-[28px] h-5"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 100 10 5 5 0 000-10zm6.5-.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0022 12z"/></svg></div>
+      <nav aria-label="Rodapé">
+        <p class="text-[14px] leading-[17px] mb-[12px]">3255coworking</p>
+        <ul class="serif text-[18px] leading-[21.6px] tracking-[-0.02em]">{menu.map((i: any) => <li><a href={i.href} class="hover:text-lilac">{i.label}</a></li>)}</ul>
       </nav>
+      <div>
+        <p class="text-[14px] leading-[17px] mb-[12px]">Espaços</p>
+        <ul class="serif text-[18px] leading-[21.6px] tracking-[-0.02em]"><li><a href="/#vantagens" class="hover:text-lilac">Espaços Modernos</a></li><li><a href="/#vantagens" class="hover:text-lilac">Networking</a></li><li><a href="/#vantagens" class="hover:text-lilac">Inovação Contínua</a></li></ul>
+      </div>
+      <div>
+        <p class="text-[14px] leading-[17px] mb-[12px]">Conteúdo</p>
+        <ul class="serif text-[18px] leading-[21.6px] tracking-[-0.02em]"><li><a href="/blog" class="hover:text-lilac">Todos os Artigos</a></li><li><a href="/#artigos" class="hover:text-lilac">Últimos Artigos</a></li><li><a href="/sobre" class="hover:text-lilac">Sobre Nós</a></li></ul>
+      </div>
+      <div>
+        <p class="text-[14px] leading-[17px] mb-[12px]">Suporte</p>
+        <ul class="serif text-[18px] leading-[21.6px] tracking-[-0.02em]"><li><a href="/contato" class="hover:text-lilac">Fale Conosco</a></li><li><a href={`mailto:${email}`} class="hover:text-lilac break-all text-[15px]">{email}</a></li></ul>
+      </div>
+      <div class="flex flex-col gap-[20px] lg:items-end">
+        <a href="/contato" class="btn btn-lilac !text-forest w-[170px] !h-[40px]">Fale conosco <svg width="9" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 5h8M5.5 1.5 9 5 5.5 8.5"/></svg></a>
+        <a href="/blog" class="btn !bg-cream !text-forest w-[170px]">Ver Blog <svg width="9" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 5h8M5.5 1.5 9 5 5.5 8.5"/></svg></a>
+      </div>
+    </div>
 
-      <!-- Copyright -->
-      <p class="text-[10px] font-bold text-gray-300 uppercase tracking-widest leading-none">
-        © {year} {name} • TODOS OS DIREITOS RESERVADOS.
-      </p>
+    <div class="pt-16 lg:pt-[90px]">
+      <p class="serif text-[24px] lg:text-[30px] tracking-[-0.03em] leading-none pb-[26px] border-b border-cream/80">Artigos recentes <a href="/#artigos" class="ml-4 text-[18px] align-middle">↓</a></p>
+      <p class="serif mt-[26px] mb-2 text-cream whitespace-nowrap overflow-hidden text-ellipsis leading-none tracking-[-0.04em]" style="font-size:clamp(40px,9.2vw,132px)" aria-label="3255coworking">3255coworking</p>
+      <div class="flex flex-wrap justify-between gap-3 text-[12px] pt-3">
+        <p>Todos os direitos reservados. 3255COWORKING {year}</p>
+        <p class="flex gap-5"><a href="/termos" class="hover:text-lilac">Termos de Uso</a><a href="/privacidade" class="hover:text-lilac">Política de Privacidade</a></p>
+      </div>
     </div>
   </div>
 </footer>

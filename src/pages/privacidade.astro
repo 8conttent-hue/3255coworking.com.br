@@ -7,11 +7,11 @@ const year = new Date().getFullYear();
 ---
 <BaseLayout title="Política de Privacidade" description="Política de privacidade e proteção de dados.">
   <Header />
-  <section class="py-16 bg-white min-h-screen">
-    <div class="max-w-3xl mx-auto px-4">
-      <h1 class="text-3xl font-black text-dark mb-8">Política de Privacidade</h1>
-      <div class="prose prose-gray max-w-none">
-        <p class="text-gray-500">Última atualização: {new Date().toLocaleDateString('pt-BR')}</p>
+  <main class="bg-paper pt-12 lg:pt-[60px] pb-24 min-h-screen">
+    <div class="wrap lg:max-w-[926px] legal text-forest">
+      <h1 class="display-lg serif text-forest mb-8">Política de Privacidade</h1>
+      <div class="prose-legal">
+        <p class="text-forest/70 mb-6">Última atualização: {new Date().toLocaleDateString('pt-BR')}</p>
 
         <h2>1. Informações que coletamos</h2>
         <p>Coletamos informações que você nos fornece diretamente, como quando você preenche um formulário de contato ou se inscreve em nossa newsletter.</p>
@@ -32,6 +32,6 @@ const year = new Date().getFullYear();
         <p>Se você tiver dúvidas sobre esta política de privacidade, entre em contato conosco pelo e-mail: <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
       </div>
     </div>
-  </section>
+  </main>
   <Footer />
 </BaseLayout>

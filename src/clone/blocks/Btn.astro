@@ -1,0 +1,9 @@
+---
+const { n, tone = 'lilac', arrow = true } = Astro.props;
+const label = (n?.text || '').trim();
+const href = n?.href || '';
+const isLink = n?.t === 'a' && href && href !== '#';
+const Tag = isLink ? 'a' : 'button';
+const l = href.replace('https://www.mindspace.me', '');
+---
+{label && (<Tag {...(isLink ? { href: l } : { type: 'button', 'data-open-modal': true })} class={`btn btn-${tone}`}>{label}{arrow && <svg width="9" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 5h8M5.5 1.5 9 5 5.5 8.5"/></svg>}</Tag>)}

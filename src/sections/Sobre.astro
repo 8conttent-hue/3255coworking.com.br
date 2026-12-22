@@ -1,75 +1,60 @@
 ---
-// Sobre-B: Split com Valores — texto esquerda, valores direita, pilares abaixo
-interface Props {
-  title: string;
-  subtitle: string;
-  content: string;
-  mission?: string;
-  image?: string;
-}
+interface Props { title: string; subtitle: string; content: string; mission?: string; image?: string; }
 const { title, subtitle, content, mission, image } = Astro.props;
+const values = [
+  { label: 'Foco no leitor', desc: 'Cada palavra escrita pensando em você.' },
+  { label: 'Pesquisa rigorosa', desc: 'Conteúdo baseado em fontes confiáveis.' },
+  { label: 'Inovação constante', desc: 'Sempre evoluindo para trazer o melhor.' },
+  { label: 'Transparência', desc: 'Honestidade em cada publicação.' },
+];
+const pillars = [
+  { num: '01', label: 'Qualidade', desc: 'Padrão editorial rigoroso em cada publicação.' },
+  { num: '02', label: 'Relevância', desc: 'Conteúdo que faz diferença na vida do leitor.' },
+  { num: '03', label: 'Consistência', desc: 'Publicações regulares, sempre no prazo.' },
+];
 ---
-<!-- Hero compacto -->
-<section class="relative py-16 text-white overflow-hidden" style={image ? `background: url(${image}) center/cover no-repeat` : ''}>
-  <div class={`absolute inset-0 ${image ? 'bg-primary/85' : 'bg-primary'}`}></div>
-  <div class="relative z-10 max-w-6xl mx-auto px-4">
-    <span class="text-xs font-bold uppercase tracking-widest text-white/60 mb-3 block">Sobre Nós</span>
-    <h1 class="text-4xl md:text-5xl font-black leading-tight max-w-2xl">{title}</h1>
+<main>
+<section class="relative bg-forest text-cream overflow-hidden">
+  {image && <img src={image} alt="" class="absolute inset-0 w-full h-full object-cover opacity-40" />}
+  <div class="absolute inset-0 bg-forest/60"></div>
+  <div class="relative max-w-[1400px] mx-auto px-5 md:px-10 pt-20 pb-20 md:pt-32 md:pb-28">
+    <p class="text-sm uppercase tracking-[0.18em] text-cream/70 mb-5">Sobre Nós</p>
+    <h1 class="display-xl serif max-w-3xl">{title}</h1>
   </div>
 </section>
 
-<!-- Split: texto + valores -->
-<section class="py-20 bg-white">
-  <div class="max-w-6xl mx-auto px-4">
-    <div class="grid md:grid-cols-2 gap-16 items-start">
-      <!-- Esquerda: texto -->
-      <div>
-        <p class="text-lg text-gray-500 leading-relaxed mb-8">{subtitle}</p>
-        <p class="text-gray-600 leading-relaxed">{content}</p>
-        {mission && (
-          <blockquote class="mt-8 pl-5 border-l-4 border-primary italic text-gray-500 leading-relaxed">
-            "{mission}"
-          </blockquote>
-        )}
-      </div>
-
-      <!-- Direita: valores -->
-      <div class="space-y-4">
-        {[
-          { icon: '🎯', label: 'Foco no leitor', desc: 'Cada palavra escrita pensando em você.' },
-          { icon: '🔍', label: 'Pesquisa rigorosa', desc: 'Conteúdo baseado em fontes confiáveis.' },
-          { icon: '💡', label: 'Inovação constante', desc: 'Sempre evoluindo para trazer o melhor.' },
-          { icon: '🤝', label: 'Transparência', desc: 'Honestidade em cada publicação.' },
-        ]?.map(v => (
-          <div class="flex gap-4 p-5 rounded-2xl bg-gray-50 hover:bg-primary/5 transition-colors">
-            <span class="text-2xl shrink-0">{v.icon}</span>
-            <div>
-              <p class="font-bold text-dark">{v.label}</p>
-              <p class="text-sm text-gray-500 mt-0.5">{v.desc}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+<section class="bg-white py-20 md:py-28">
+  <div class="max-w-[1400px] mx-auto px-5 md:px-10 grid lg:grid-cols-2 gap-14 lg:gap-24">
+    <div>
+      <p class="serif text-2xl md:text-[1.9rem] leading-snug text-forest tracking-tight">{subtitle}</p>
+      <p class="text-lg leading-relaxed mt-8">{content}</p>
+      {mission && <blockquote class="serif italic text-2xl text-forest mt-10 pl-6 border-l-2 border-lilac leading-snug">“{mission}”</blockquote>}
     </div>
+    <ul>
+      {values.map(v => (
+        <li class="rule py-6 grid grid-cols-12 gap-4">
+          <p class="col-span-12 sm:col-span-5 serif text-2xl text-forest">{v.label}</p>
+          <p class="col-span-12 sm:col-span-7 text-[17px]">{v.desc}</p>
+        </li>
+      ))}
+      <li class="rule"></li>
+    </ul>
   </div>
 </section>
 
-<!-- Pilares -->
-<section class="py-16 bg-dark text-white">
-  <div class="max-w-6xl mx-auto px-4">
-    <p class="text-xs font-bold uppercase tracking-widest text-white/40 mb-10 text-center">Nossos Pilares</p>
-    <div class="grid md:grid-cols-3 gap-8 text-center">
-      {[
-        { num: '01', label: 'Qualidade', desc: 'Padrão editorial rigoroso em cada publicação.' },
-        { num: '02', label: 'Relevância', desc: 'Conteúdo que faz diferença na vida do leitor.' },
-        { num: '03', label: 'Consistência', desc: 'Publicações regulares, sempre no prazo.' },
-      ]?.map(p => (
-        <div>
-          <div class="text-5xl font-black text-primary/30 mb-3">{p.num}</div>
-          <h3 class="text-lg font-black mb-2">{p.label}</h3>
-          <p class="text-white/50 text-sm leading-relaxed">{p.desc}</p>
+<section class="bg-cream py-20 md:py-28">
+  <div class="max-w-[1400px] mx-auto px-5 md:px-10">
+    <p class="text-sm uppercase tracking-[0.18em] text-forest/70 mb-12">Nossos Pilares</p>
+    <div class="grid md:grid-cols-3 gap-10">
+      {pillars.map(p => (
+        <div class="border-t border-forest/40 pt-6">
+          <div class="serif text-6xl text-lilac mb-4 italic">{p.num}</div>
+          <h3 class="serif text-3xl text-forest mb-3">{p.label}</h3>
+          <p class="text-[17px]">{p.desc}</p>
         </div>
       ))}
     </div>
+    <a href="/contato" class="btn btn-forest mt-14 !py-4 !px-7 !text-base">Fale conosco</a>
   </div>
 </section>
+</main>

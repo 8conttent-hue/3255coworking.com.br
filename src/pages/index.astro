@@ -2,17 +2,26 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../sections/Header.astro';
 import Hero from '../sections/Hero.astro';
+import Statement from '../sections/Statement.astro';
+import Rotator from '../sections/Rotator.astro';
 import Features from '../sections/Features.astro';
 import About from '../sections/About.astro';
 import Posts from '../sections/Posts.astro';
+import CtaBand from '../sections/CtaBand.astro';
 import Footer from '../sections/Footer.astro';
 import homeData from '../data/home.json';
+const h: any = homeData;
 ---
-<BaseLayout title={homeData.meta.title} description={homeData.meta.description}>
+<BaseLayout title={h.meta.title} description={h.meta.description}>
   <Header />
-  <Hero {...homeData.hero} />
-  <Features {...homeData.features} />
-  <About {...homeData.about} />
-  <Posts {...homeData.posts} />
+  <main>
+    <Hero {...h.hero} />
+    <Statement text={h.statement} />
+    <Rotator {...h.rotator} />
+    <Features {...h.features} />
+    <About {...h.about} />
+    <Posts {...h.posts} />
+    <CtaBand {...h.cta} />
+  </main>
   <Footer />
 </BaseLayout>

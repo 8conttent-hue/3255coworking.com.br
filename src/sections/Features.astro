@@ -1,28 +1,43 @@
 ---
-// Features-D: Modern Checklist - Limpo e focado em benefícios
-interface Item { icon: string; title: string; desc: string; }
-interface Props { title: string; items: Item[]; }
-const { title, items } = Astro.props;
+interface Item { icon?: string; title: string; desc: string; }
+interface Props { title: string; items: Item[]; image?: string; images?: string[]; links?: string[]; linkText?: string; cta?: { text: string; link: string }; }
+const { title, items, image, images = [], links = [], linkText = 'Saiba mais', cta } = Astro.props;
+const imgs = images.length ? images : image ? [image] : [];
 ---
-<section class="py-20 bg-white">
-  <div class="max-w-4xl mx-auto px-4">
-    <div class="text-center mb-16">
-      <h2 class="text-3xl md:text-5xl font-black text-dark tracking-tight">{title}</h2>
-      <div class="h-1.5 w-20 bg-primary mx-auto mt-6 rounded-full"></div>
+<section class="bg-white py-14 lg:pt-[50px] lg:pb-[110px]" id="vantagens">
+  <div class="wrap grid lg:grid-cols-[555px_555px] lg:gap-x-[60px] lg:items-start">
+    <div>
+      <h2 class="ms-h2 text-forest lg:w-[555px] lg:h-[165px] lg:mb-[65px]">{title}</h2>
+      <ul>
+        {items.map((it, i) => (
+          <li class="fl-item ms-hair relative pt-[28px] lg:pt-[50px] pb-8 lg:min-h-[239px]" style={`opacity:${i === 0 ? 1 : 0.3};transition:opacity .2s ease-in-out`}>
+            <h3 class="ms-h3 text-forest pr-20">{it.title}</h3>
+            <a href={links[i] || '/sobre'} class="ms-link absolute right-0 top-[30px] lg:top-[47px]">{linkText}</a>
+            <p class="ms-p mt-2 lg:mt-[8px] lg:w-[382px] text-ink">{it.desc}</p>
+          </li>
+        ))}
+        <li class="ms-hair h-0 lg:h-[1px]"></li>
+      </ul>
+      {cta && <a href={cta.link} class="btn btn-lilac !text-forest mt-8 lg:mt-[30px]">{cta.text}
+        <svg width="9" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 5h8M5.5 1.5 9 5 5.5 8.5"/></svg></a>}
     </div>
-
-    <div class="grid md:grid-cols-2 gap-x-12 gap-y-10">
-      {items.map((item) => (
-        <div class="flex gap-4 group">
-          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
-             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-          </div>
-          <div>
-            <h3 class="text-lg font-black text-dark mb-2 tracking-tight uppercase text-xs">{item.title}</h3>
-            <p class="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
-          </div>
-        </div>
-      ))}
+    <div class="mt-10 lg:mt-0 lg:sticky" style="top:calc(50vh - 219px)">
+      <div class="relative w-full lg:w-[555px] lg:h-[367px] aspect-[3/2] lg:aspect-auto overflow-hidden">
+        {imgs.map((src, i) => <img src={src} alt="Ambiente de coworking 3255COWORKING" class="fl-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500" style={`opacity:${i === 0 ? 1 : 0}`} loading="lazy" />)}
+      </div>
     </div>
   </div>
 </section>
+<script>
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.fl-item')), ims = Array.from(document.querySelectorAll<HTMLElement>('.fl-img'));
+  let active = -1;
+  function update() {
+    if (!items.length) return;
+    const line = window.innerHeight * 0.5; let idx = 0;
+    items.forEach((it, i) => { if (it.getBoundingClientRect().top <= line) idx = i; });
+    if (idx === active) return; active = idx;
+    items.forEach((it, i) => (it.style.opacity = i === idx ? '1' : '0.3'));
+    ims.forEach((m, i) => (m.style.opacity = i === idx ? '1' : '0'));
+  }
+  addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+</script>

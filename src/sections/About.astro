@@ -1,62 +1,48 @@
 ---
-// About-E: Mission Cards Grid - Foco em objetivos e missão
 interface Stat { value: string; label: string; }
-interface Props {
-  title: string;
-  desc: string;
-  image: string;
-  btnText: string;
-  btnLink: string;
-  stats: Stat[];
-}
-const { title, desc, stats } = Astro.props;
-
-// Categorias fixas para os cards baseado na estrutura de 3
-const categories = [
-  { label: 'Missão', icon: '🎯' },
-  { label: 'Visão', icon: '⚡' },
-  { label: 'Valores', icon: '💎' }
+interface Props { title: string; desc: string; image?: string; images?: string[]; btnText: string; btnLink: string; stats: Stat[]; }
+const { title, desc, image, images = [], btnText, btnLink, stats } = Astro.props;
+const sentences = desc.split(/(?<=\.)\s+/);
+const mid = Math.ceil(sentences.length / 2);
+const cards = [
+  { text: sentences.slice(0, mid).join(' '), who: 'Rogério Rodrigues, criador do 3255COWORKING', stat: stats[0], img: image },
+  { text: sentences.slice(mid).join(' '), who: 'Rogério Rodrigues, criador do 3255COWORKING', stat: stats[1], img: images[0] || image },
+  { text: 'Cada espaço, evento e artigo nasce da vontade de conectar pessoas e ajudar profissionais a crescer juntos.', who: 'Equipe 3255COWORKING', stat: stats[2], img: images[1] || image },
 ];
 ---
-<section class="py-24 bg-gray-50 overflow-hidden">
-  <div class="max-w-6xl mx-auto px-4">
-    <!-- Section Header -->
-    <div class="max-w-3xl mx-auto text-center mb-20 relative">
-      <span class="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.2em] mb-4">
-        Nosso Propósito
-      </span>
-      <h2 class="text-4xl md:text-6xl font-black text-dark tracking-tighter mb-8 leading-tight">
-        {title}
-      </h2>
-      <p class="text-xl text-gray-500 leading-relaxed font-medium">
-        {desc.length > 150 ? desc.substring(0, 150) + '...' : desc}
-      </p>
-    </div>
-
-    <!-- Mission Cards Grid -->
-    <div class="grid md:grid-cols-3 gap-8">
-      {categories.map((cat, i) => (
-        <div class="bg-white rounded-[2rem] p-10 shadow-sm border border-gray-100 hover:shadow-2xl hover:-translate-y-2 transition-all group overflow-hidden relative">
-          <!-- Background accent -->
-          <div class="absolute -top-12 -right-12 w-24 h-24 bg-primary/5 rounded-full group-hover:scale-[3] transition-transform duration-700"></div>
-          
-          <div class="relative z-10">
-            <div class="w-16 h-16 bg-gray-50 rounded-2xl flex items-center justify-center text-3xl mb-8 group-hover:bg-primary group-hover:text-white transition-all duration-500 transform group-hover:rotate-6">
-              {cat.icon}
-            </div>
-            <h3 class="text-2xl font-black text-dark mb-4 tracking-tight uppercase tracking-wider">{cat.label}</h3>
-            <p class="text-sm text-gray-400 leading-relaxed font-medium">
-              Explorando novas fronteiras no cuidado de enfermagem e na análise do comportamento através das mídias sociais.
-            </p>
-            
-            {/* Link para o stat correspondente se houver */}
-            <div class="mt-8 pt-8 border-t border-gray-50 flex items-center justify-between">
-              <span class="text-3xl font-black text-dark/10 group-hover:text-primary/20 transition-colors">0{i+1}</span>
-              <span class="text-[10px] font-black text-primary uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">Explorar</span>
-            </div>
-          </div>
-        </div>
-      ))}
+<section class="bg-cream pt-12 lg:pt-[50px] pb-12 lg:pb-[60px] overflow-hidden" id="sobre-rogerio">
+  <div class="wrap flex items-start justify-between">
+    <h2 class="ms-h2 text-[#333] lg:w-[700px]">{title}</h2>
+    <div class="flex gap-[29px] pt-3 text-forest">
+      <button type="button" id="ab-prev" aria-label="Anterior"><svg width="16" height="23" viewBox="0 0 16 23" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M13 2 3 11.5 13 21"/></svg></button>
+      <button type="button" id="ab-next" aria-label="Próximo"><svg width="16" height="23" viewBox="0 0 16 23" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 2l10 9.5L3 21"/></svg></button>
     </div>
   </div>
+
+  <div id="ab-track" class="ms-card-scroll mt-8 lg:mt-[50px] flex gap-[30px] overflow-x-auto px-5 lg:px-0 lg:pl-[135px] lg:pr-[135px]">
+    {cards.map(c => (
+      <article class="snap-start shrink-0 bg-white w-[86vw] sm:w-[640px] lg:w-[815px] lg:h-[540px] flex flex-col-reverse sm:flex-row">
+        <div class="p-6 lg:p-[40px] lg:w-[340px] flex flex-col justify-between sm:w-[300px] gap-8">
+          <p class="serif text-[20px] lg:text-[25px] leading-[1.1] tracking-[-0.03em] text-forest">“{c.text}”</p>
+          <div>
+            <p class="text-[13px] tracking-[-0.03em] text-forest">{c.who}</p>
+            <p class="serif text-[22px] tracking-[-0.03em] text-forest mt-5"><span class="text-[34px]">{c.stat.value}</span> <span class="text-[15px] font-light">{c.stat.label}</span></p>
+          </div>
+        </div>
+        {c.img && <img src={c.img} alt="" class="w-full sm:w-[300px] lg:w-[475px] h-[240px] sm:h-auto lg:h-[480px] object-cover" loading="lazy" />}
+      </article>
+    ))}
+  </div>
+
+  <div class="wrap mt-8 lg:mt-[55px]">
+    <div class="h-px bg-forest/30 relative"><div id="ab-bar" class="absolute left-0 top-[-1px] h-[2px] bg-forest transition-all duration-300" style="width:33%"></div></div>
+    <a href={btnLink} class="btn btn-forest !text-cream mt-10">{btnText}</a>
+  </div>
 </section>
+<script>
+  const tr = document.getElementById('ab-track'), bar = document.getElementById('ab-bar');
+  const step = () => (tr?.querySelector('article')?.getBoundingClientRect().width ?? 800) + 30;
+  document.getElementById('ab-prev')?.addEventListener('click', () => tr?.scrollBy({ left: -step(), behavior: 'smooth' }));
+  document.getElementById('ab-next')?.addEventListener('click', () => tr?.scrollBy({ left: step(), behavior: 'smooth' }));
+  tr?.addEventListener('scroll', () => { if (!tr || !bar) return; const max = tr.scrollWidth - tr.clientWidth; const p = max > 0 ? tr.scrollLeft / max : 0; bar.style.width = (33 + p * 67) + '%'; });
+</script>
